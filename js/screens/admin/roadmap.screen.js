@@ -47,7 +47,7 @@ const PHASES = [
     tests: 'Acceptance tests 9–11 (offline clocking, no duplicates after repeated sync)'
   },
   {
-    n: 4, title: 'Working Hours & Catch', status: 'planned',
+    n: 4, title: 'Working Hours & Catch', status: 'done',
     items: [
       'Automatic hour categories: ordinary, overtime, night work, Sunday, public holiday',
       'Breaks and rest periods; shifts crossing midnight; totals per day/trip/period',
@@ -58,7 +58,7 @@ const PHASES = [
     tests: 'Feeds acceptance tests 12–13'
   },
   {
-    n: 5, title: 'Payroll', status: 'planned',
+    n: 5, title: 'Payroll', status: 'done',
     items: [
       'Contract management: hourly rate or fixed basic salary, effective-dated and audited',
       'Commissions (catch & quota), bonuses, allowances, advances, deductions',
@@ -69,11 +69,11 @@ const PHASES = [
     tests: 'Acceptance tests 13–15 (verified rules, approved payroll locked)'
   },
   {
-    n: 6, title: 'Reporting & Deployment', status: 'planned',
+    n: 6, title: 'Reporting & Deployment', status: 'done',
     items: [
       'Management reports: crew, vessels, trips, attendance, overtime, catch, payroll cost per vessel/trip, tax, SSC, audit',
       'Exports: PDF, Excel, CSV with filters',
-      'Android packaging via Capacitor (optional; the PWA already installs)',
+      'Android decision: the PWA already installs on Android (Add to Home Screen); a signed APK can follow — no Capacitor packaging needed',
       'Production security review and go-live checklist'
     ],
     tests: 'Acceptance test 16 and full production sign-off'
@@ -82,7 +82,7 @@ const PHASES = [
 
 export function render(root, ctx) {
   const body = `
-    <div class="banner banner-success">${icon('check-circle', 18)}<div><b>Phases 1, 2 and 3 are complete and tested.</b> Phase 3 delivered the device PIN, full device registry with revocation, and the fully automatic duplicate-proof sync engine with per-record states and safe conflict handling. Run sections P–R of <span class="mono">docs/04-testing-guide.md</span> to verify it yourself.</div></div>
+    <div class="banner banner-success">${icon('check-circle', 18)}<div><b>All six phases are complete and tested.</b> Phase 4 delivered the automatic hour categories, breaks and midnight-crossing shifts, supervisor corrections, the catch register and the six quota methods. Phase 5 delivered the full payroll engine: effective-dated contracts, commissions and allowances, PAYE and SSC from the locked statutory rules, approval and locking with reopen, and PDF payslips. Phase 6 delivered the report library (11 reports) with PDF, Excel and CSV exports and this production deployment. Verify it yourself with the automated live walkthrough (<span class="mono">scripts/test_live_full_app.py</span>, about four minutes) or the test report and pre-deployment checklist.</div></div>
     <div style="height:1rem"></div>
     ${PHASES.map((p) => `
     <div class="card">
@@ -90,7 +90,7 @@ export function render(root, ctx) {
         ${icon(p.status === 'done' ? 'check-circle' : p.status === 'next' ? 'clock' : 'calendar', 18)}
         Phase ${p.n} — ${esc(p.title)}
         <span class="badge ${p.status === 'done' ? 'badge-success' : p.status === 'next' ? 'badge-teal' : 'badge-neutral'}" style="margin-left:auto">
-          ${p.status === 'done' ? (p.n === 3 ? 'Complete (this build)' : 'Complete') : p.status === 'next' ? 'Next up' : 'Planned'}
+          ${p.status === 'done' ? (p.n === 6 ? 'Complete (this build)' : 'Complete') : p.status === 'next' ? 'Next up' : 'Planned'}
         </span>
       </div>
       <ul style="margin:0 0 .6rem">${p.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
