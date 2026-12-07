@@ -11,7 +11,7 @@
  * AND CACHE_NAME below. Browsers then fetch fresh files and the app offers
  * an "Update & reload" prompt.
  */
-const CACHE_NAME = 'shipcrew-v2.8.4-crewfix';
+const CACHE_NAME = 'shipcrew-v2.8.5-roadmap';
 
 /* Every file the app needs to start and run (the "app shell"). */
 const PRECACHE = [
