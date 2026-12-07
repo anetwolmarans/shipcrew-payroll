@@ -1031,7 +1031,7 @@ export async function myPayslips(userId) {
   if (!crew) return [];
   // Revoked payslips (a reopened run) are hidden from the crew member —
   // the corrected slip replaces them after re-approval.
-  return listPayslips(crew.id).filter(s => s.status !== 'revoked');
+  return (await listPayslips(crew.id)).filter(s => s.status !== 'revoked');
 }
 
 /** Pending adjustments for a trip (shown on the run review + payslip views). */
